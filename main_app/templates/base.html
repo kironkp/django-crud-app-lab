@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant Tracker</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/leaf.svg' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header>
+      <div class="header-logo-container">
+        <a href="/">
+          <img src="{% static 'images/leaf.svg' %}" alt="" aria-hidden="true" width="32" height="32" />
+          <h1 class="logo-text">Plant Tracker</h1>
+        </a>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="{% url 'plant-index' %}">All Plants</a></li>
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'plant-create' %}">Add a Plant</a></li>
+          {% endif %}
+          <li><a href="{% url 'about' %}">About</a></li>
+          {% if user.is_authenticated %}
+            <li class="nav-user">Hi, {{ user.username }}</li>
+            <li>
+              <form action="{% url 'logout' %}" method="post" class="inline-form">
+                {% csrf_token %}
+                <button type="submit" class="link-btn">Log out</button>
+              </form>
+            </li>
+          {% else %}
+            <li><a href="{% url 'login' %}">Log in</a></li>
+            <li><a href="{% url 'signup' %}">Sign up</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <p>Plant Tracker — keep your green friends thriving 🌿</p>
+    </footer>
+  </body>
+</html>

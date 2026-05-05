@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="page-header">
+  <h1>All Plants</h1>
+  {% if user.is_authenticated %}
+    <a href="{% url 'plant-create' %}" class="btn">+ Add a plant</a>
+  {% endif %}
+</section>
+
+<section class="card-container">
+  {% for plant in plants %}
+    <div class="card">
+      <a href="{% url 'plant-detail' plant.id %}">
+        <div class="card-content">
+          <h2 class="card-title">🌿 {{ plant.name }}</h2>
+          {% if plant.age > 0 %}
+            <p>A {{ plant.age }} year old {{ plant.species }}</p>
+          {% else %}
+            <p>A young {{ plant.species }}</p>
+          {% endif %}
+          <p><small>{{ plant.description }}</small></p>
+        </div>
+      </a>
+    </div>
+  {% empty %}
+    <p>No plants yet. {% if user.is_authenticated %}<a href="{% url 'plant-create' %}">Add the first one</a>.{% else %}<a href="{% url 'login' %}">Log in</a> to add plants.{% endif %}</p>
+  {% endfor %}
+</section>
+{% endblock %}

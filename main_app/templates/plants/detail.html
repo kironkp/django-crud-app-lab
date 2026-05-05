@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="plant-container">
+  <div class="plant-details">
+    <h1>🌿 {{ plant.name }}</h1>
+    {% if plant.age > 0 %}
+      <h2>A {{ plant.age }} year old {{ plant.species }}</h2>
+    {% else %}
+      <h2>A young {{ plant.species }}</h2>
+    {% endif %}
+    <p>{{ plant.description }}</p>
+    {% if user.is_authenticated %}
+      <div class="plant-actions">
+        <a href="{% url 'plant-update' plant.id %}" class="btn warn">Edit</a>
+        <a href="{% url 'plant-delete' plant.id %}" class="btn danger">Delete</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="waterings">
+  <h2>💧 Waterings</h2>
+  {% if user.is_authenticated %}
+    <h3>Log a watering</h3>
+    <form action="{% url 'add-watering' plant.id %}" method="post" class="watering-form" autocomplete="off">
+      {% csrf_token %}
+      {{ watering_form.as_p }}
+      <button type="submit" class="btn">Add Watering</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'login' %}">Log in</a> to log a watering.</p>
+  {% endif %}
+
+  <h3>Watering history</h3>
+  {% if plant.watering_set.all.count %}
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Notes</th>
+          {% if user.is_authenticated %}<th>Actions</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for watering in plant.watering_set.all %}
+          <tr>
+            <td>{{ watering.date }}</td>
+            <td>{{ watering.get_amount_display }}</td>
+            <td>{{ watering.notes }}</td>
+            {% if user.is_authenticated %}
+              <td>
+                <a href="{% url 'watering-update' watering.id %}">Edit</a>
+                ·
+                <a href="{% url 'watering-delete' watering.id %}">Delete</a>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>⚠️ {{ plant.name }} has not been watered yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

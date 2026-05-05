@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Delete this watering?</h1>
+  <p>{{ object.date }} — {{ object.get_amount_display }} for {{ object.plant.name }}.</p>
+</section>
+
+<form action="" method="post" class="form-container">
+  {% csrf_token %}
+  <a href="{% url 'plant-detail' object.plant.id %}" class="btn">Cancel</a>
+  <button type="submit" class="btn danger">Yes — delete</button>
+</form>
+{% endblock %}

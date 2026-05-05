@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Keep your plants alive — and prove it.</h1>
+    <p>Plant Tracker is a quiet little notebook for every green thing in your home. Log a watering, jot a note, and never wonder again whether the monstera's been thirsty for two weeks.</p>
+    <div class="hero-actions">
+      <a href="{% url 'plant-index' %}" class="btn">See all plants</a>
+      {% if not user.is_authenticated %}
+        <a href="{% url 'signup' %}" class="btn btn-secondary">Get started</a>
+      {% else %}
+        <a href="{% url 'plant-create' %}" class="btn btn-secondary">Add a plant</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <img src="{% static 'images/hero-plant.svg' %}" alt="" />
+  </div>
+</section>
+{% endblock %}

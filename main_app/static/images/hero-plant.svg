@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <!-- pot -->
+  <path d="M110 240 L250 240 L240 320 Q 240 332 228 332 L132 332 Q 120 332 120 320 Z" fill="#B5763A"/>
+  <rect x="106" y="232" width="148" height="14" rx="3" fill="#9D6530"/>
+  <ellipse cx="180" cy="246" rx="68" ry="6" fill="#7B4F23" opacity="0.4"/>
+
+  <!-- soil -->
+  <ellipse cx="180" cy="244" rx="62" ry="5" fill="#3D2B1A"/>
+
+  <!-- stem -->
+  <path d="M180 244 C 178 200, 176 160, 180 110" stroke="#3A6B4C" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M178 220 C 178 200, 174 180, 170 162" stroke="#3A6B4C" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M182 200 C 182 184, 188 168, 196 152" stroke="#3A6B4C" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- big leaves -->
+  <path d="M180 110 C 110 95, 80 50, 130 30 C 170 35, 195 70, 180 110 Z" fill="#3A6B4C"/>
+  <path d="M180 110 C 250 95, 280 50, 230 30 C 190 35, 165 70, 180 110 Z" fill="#2F5D44"/>
+  <path d="M170 162 C 110 148, 90 110, 130 92 C 165 100, 185 130, 170 162 Z" fill="#3A6B4C"/>
+  <path d="M196 152 C 252 138, 272 100, 234 84 C 200 92, 184 122, 196 152 Z" fill="#2F5D44"/>
+  <path d="M178 200 C 130 196, 110 168, 142 152 C 172 158, 188 178, 178 200 Z" fill="#3A6B4C"/>
+  <path d="M182 200 C 230 196, 250 168, 218 152 C 188 158, 174 178, 182 200 Z" fill="#2F5D44"/>
+
+  <!-- leaf veins -->
+  <path d="M130 60 L 175 100 M150 35 L 175 100 M210 35 L 185 100 M240 60 L 185 100" stroke="#1E2C24" stroke-width="1" opacity="0.25" fill="none"/>
+
+  <!-- water droplet -->
+  <path d="M295 95 Q 285 110, 295 122 Q 305 110, 295 95 Z" fill="#7BB3D6"/>
+  <circle cx="298" cy="105" r="2" fill="#FFFFFF" opacity="0.6"/>
+</svg>
